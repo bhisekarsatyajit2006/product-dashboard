@@ -1,0 +1,176 @@
+/* src/index.css - Aesthetic Product Dashboard */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: linear-gradient(135deg, #f5f7fa 0%, #e9edf2 100%);
+  color: #1a2c3e;
+  transition: background 0.3s ease, color 0.2s ease;
+}
+
+/* Custom scrollbar (modern thin) */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(0,0,0,0.05);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Keyframe animations */
+@keyframes fadeSlideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes gentlePulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.85; }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes glowHover {
+  0% { box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+  100% { box-shadow: 0 12px 28px rgba(0,0,0,0.15), 0 0 0 2px rgba(59,130,246,0.3); }
+}
+
+/* Global animations */
+.fade-slide-up {
+  animation: fadeSlideUp 0.5s cubic-bezier(0.2, 0.9, 0.4, 1.1) forwards;
+}
+
+/* Product card enhancements */
+.product-card {
+  transition: all 0.3s cubic-bezier(0.2, 0.95, 0.4, 1.1);
+  will-change: transform;
+  border-radius: 20px;
+}
+.product-card:hover {
+  transform: translateY(-8px) scale(1.01);
+  animation: glowHover 0.3s forwards;
+}
+
+/* List rows */
+.list-row {
+  transition: all 0.2s ease;
+  border-radius: 14px;
+}
+.list-row:hover {
+  background: linear-gradient(90deg, rgba(59,130,246,0.05) 0%, rgba(59,130,246,0.02) 100%);
+  transform: translateX(4px);
+}
+
+/* Buttons base */
+button {
+  transition: all 0.2s ease;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+button:active {
+  transform: scale(0.96);
+}
+/* Ripple effect simulation (optional) */
+button::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: rgba(255,255,255,0.3);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width 0.4s, height 0.4s;
+}
+button:active::after {
+  width: 120%;
+  height: 120%;
+}
+
+/* Modern loading spinner */
+.loading-spinner {
+  width: 48px;
+  height: 48px;
+  border: 4px solid rgba(100,116,139,0.2);
+  border-left-color: #3b82f6;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin: 2rem auto;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Dark mode overrides (applied via class .dark-theme) */
+.dark-theme {
+  background: linear-gradient(135deg, #0f172a 0%, #111827 100%);
+  color: #e2e8f0;
+}
+.dark-theme .glass-card,
+.dark-theme .control-bar {
+  background: rgba(30,41,59,0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(71,85,105,0.4);
+}
+/* Customize scrollbar for dark mode */
+.dark-theme ::-webkit-scrollbar-track {
+  background: #1e293b;
+}
+.dark-theme ::-webkit-scrollbar-thumb {
+  background: #475569;
+}
+/* Responsive grid adjustments */
+@media (max-width: 768px) {
+  .controls-bar {
+    flex-direction: column;
+    align-items: stretch !important;
+  }
+  .right-controls {
+    justify-content: center;
+  }
+  .product-card {
+    margin: 0 auto;
+  }
+}
+
+/* Smooth transitions for theme switch */
+body, div, button, select, input {
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s;
+}
+
+/* Product image zoom on card hover */
+.product-card:hover .product-image {
+  transform: scale(1.05);
+}
+
+/* Sidebar link hover effect */
+.sidebar-link:hover svg {
+  transform: translateX(4px);
+  filter: drop-shadow(0 0 4px rgba(255,255,255,0.5));
+}
